@@ -63,12 +63,12 @@ The App may process the following information.
 
 ### 6. Detailed Play Records in the General Web Version
 
-Once the separate opt-in for detailed play records is available in all supported languages, the Operator processes the following information from users who opt in on the general web version.
-
-- A random identifier set in the browser
-- Identifiers for visits, plays, and play segments, along with associated timestamps
-- Game mode, block rotations and placements, line clears, and records of play ending and recovery
-- Board and piece state associated with those events
+- A random identifier set in the browser and a hash used to group records on the server
+- Identifiers for visits, play sessions, and play segments, plus the order and timestamps of recorded events
+- Block rotation and placement attempts, their results, and associated coordinates
+- The state of the board and preview blocks at key points, including items and obstacles
+- Cleared cells and turn results
+- Records of when play resumes or ends, and details of progress in each game mode
 
 ## Article 3. Processing Methods and Collection Timing
 
@@ -80,8 +80,6 @@ The App processes personal information in the following ways.
 
 The App asks for consent to process personal information on first launch. Before consent, the App does not transmit data to external analytics or operations services.
 
-The Operator sends these records to Supabase for processing to diagnose issues reported to customer support, improve game quality, and analyze play patterns. Unsent records may be stored locally in the browser using IndexedDB for later retry.
-
 ## Article 4. Processing and Retention Period
 
 The Operator retains and uses personal information only as necessary to fulfill the collection purposes.
@@ -89,8 +87,6 @@ The Operator retains and uses personal information only as necessary to fulfill 
 1. Local storage information may be deleted when the user deletes the App or clears App data.
 2. Analytics and error information transmitted to external services may be retained for `12 months` according to service operation policies and applicable laws, then deleted or anonymized.
 3. If separate retention is required by applicable laws, information is retained for the period required by those laws.
-
-The Operator retains original detailed play records only as needed for the collection purposes described above.
 
 ## Article 5. Use of External Services
 
@@ -103,8 +99,8 @@ The Operator uses the following external services to operate the App smoothly.
 
 ### 2. Supabase
 
-- Purpose: uploading game analytics sessions and events, processing operational data
-- Processed items: identifiers, session metadata, game progress statistics, checkpoints, event information, detailed play records from general web users who opt in
+- Purpose: uploading game analytics sessions and events, processing operational data, reproducing errors reported to customer support and improving gameplay quality
+- Processed items: identifiers, session metadata, game progress statistics, checkpoints, event information, detailed play records from the general web version
 
 The Operator processes personal information only within the scope permitted by applicable laws or the user's consent. If the scope of external service use changes, the Operator will provide notice through this Policy.
 
@@ -112,7 +108,7 @@ The Operator processes personal information only within the scope permitted by a
 
 External services linked to the App may operate through overseas infrastructure. The current primary Supabase region is Singapore. PostHog is accessed through a separate collection address, and information may be processed in the United States and other operating regions of external service providers.
 
-- Transferred items: identifiers, session information, app and device environment information, game usage events, error and diagnostic information, detailed play records from general web users who opt in (Supabase)
+- Transferred items: identifiers, session information, app and device environment information, game usage events, error and diagnostic information, detailed play records from the general web version (Supabase)
 - Purpose of transfer: product analytics, error tracking, service operation, and quality improvement
 - Countries of transfer: Singapore (primary Supabase region), United States and other operating regions of external service providers
 
@@ -125,8 +121,6 @@ The App asks for notice and consent related to personal information processing o
 1. External analytics and operations processing starts only after the user consents.
 2. If the user does not consent, use of the App is restricted, and the App may currently close after consent is rejected.
 3. Local settings related to consent status may be stored on the user's device.
-
-Users can decline the separate opt-in for detailed play records and still play the game on the general web version.
 
 ## Article 8. Destruction Procedures and Methods
 
