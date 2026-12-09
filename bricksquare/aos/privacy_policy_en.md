@@ -4,10 +4,6 @@ Effective date: December 9, 2026
 
 This policy applies to the Brick Square Android app distributed on Google Play.
 
-[한국어](privacy_policy_ko.html) · [日本語](privacy_policy_ja.html)
-
-[Web](/bricksquare/web/privacy_policy_en.html) · [Toss mini app](/bricksquare/toss/privacy_policy_en.html)
-
 `Brick Square` (the "App") is operated by `HoneyCube` (the "Operator"). The Operator values user privacy and complies with applicable privacy laws. This Privacy Policy explains what information the App processes, why it is used, and what data may be transmitted to external services.
 
 ## Article 1. Purposes of Processing Personal Information

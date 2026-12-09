@@ -60,12 +60,11 @@ class PrivacyPolicyTest(unittest.TestCase):
             with self.subTest(path=path):
                 canonicals = [link.get("href") for link in parser.links if link.get("rel") == "canonical"]
                 self.assertEqual(canonicals, [f"https://www.honeycube.net{path}"])
-                if variant == "web/":
+                if variant in ("web/", "aos/"):
                     self.assertFalse(any("privacy_policy_" in url for url in parser.anchors))
                     self.assertNotIn("privacy_policy_", markdown)
                     continue
-                counterpart = "" if variant == "toss/" else "toss/"
-                target = f"/bricksquare/{counterpart}privacy_policy_{locale}.html"
+                target = f"/bricksquare/privacy_policy_{locale}.html"
                 self.assertIn(target, parser.anchors)
                 self.assertIn(target, markdown)
                 self.assertTrue((ROOT / target.lstrip("/")).is_file())

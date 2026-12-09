@@ -4,10 +4,6 @@
 
 本ポリシーは、Google Playで配信するブリック スクエアのAndroidアプリに適用されます。
 
-[한국어](privacy_policy_ko.html) · [English](privacy_policy_en.html)
-
-[ウェブ版](/bricksquare/web/privacy_policy_ja.html) · [トス版](/bricksquare/toss/privacy_policy_ja.html)
-
 `ブリック スクエア`（以下「本アプリ」）の運営者である`HoneyCube`（以下「運営者」）は、利用者のプライバシーを重視し、関連法令を遵守します。本プライバシーポリシーは、本アプリがどのような情報を処理し、どの目的で利用し、外部サービスへどの範囲のデータが送信される可能性があるかを説明します。
 
 ## 第1条（個人情報の処理目的）
