@@ -4,10 +4,6 @@
 
 브릭 스퀘어 웹 버전에는 광고가 없습니다. 이 방침은 브라우저에서 게임을 이용할 때 적용됩니다.
 
-[English](privacy_policy_en.html) · [日本語](privacy_policy_ja.html)
-
-[Android 앱](/bricksquare/aos/privacy_policy_ko.html) · [토스 미니앱](/bricksquare/toss/privacy_policy_ko.html)
-
 `브릭 스퀘어`(이하 "앱") 운영자 `HoneyCube`(이하 "운영자")는 이용자의 개인정보를 중요하게 생각하며, 관련 법령을 준수합니다. 본 개인정보 처리방침은 앱이 어떤 정보를 처리하는지, 어떤 목적으로 사용하는지, 외부 서비스로 어떤 범위의 데이터가 전송될 수 있는지 안내합니다.
 
 ## 제1조 (개인정보의 처리 목적)
