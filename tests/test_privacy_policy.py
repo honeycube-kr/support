@@ -33,7 +33,7 @@ class PolicyParser(HTMLParser):
 
 class PrivacyPolicyTest(unittest.TestCase):
     def policies(self):
-        for variant in ("", "toss/"):
+        for variant in ("web/", "aos/", "toss/"):
             for locale in ("ko", "en", "ja"):
                 path = f"/bricksquare/{variant}privacy_policy_{locale}.html"
                 source = (ROOT / path.lstrip("/")).read_text(encoding="utf-8")
@@ -60,19 +60,26 @@ class PrivacyPolicyTest(unittest.TestCase):
             with self.subTest(path=path):
                 canonicals = [link.get("href") for link in parser.links if link.get("rel") == "canonical"]
                 self.assertEqual(canonicals, [f"https://www.honeycube.net{path}"])
-                counterpart = "" if variant else "toss/"
+                counterpart = "" if variant == "toss/" else "toss/"
                 target = f"/bricksquare/{counterpart}privacy_policy_{locale}.html"
                 self.assertIn(target, parser.anchors)
                 self.assertIn(target, markdown)
                 self.assertTrue((ROOT / target.lstrip("/")).is_file())
 
+    def test_legacy_urls_offer_both_policies(self):
+        for locale in ("ko", "en", "ja"):
+            parser = PolicyParser()
+            parser.feed((ROOT / f"bricksquare/privacy_policy_{locale}.html").read_text(encoding="utf-8"))
+            for variant in ("web", "aos"):
+                self.assertIn(f"/bricksquare/{variant}/privacy_policy_{locale}.html", parser.anchors)
+
     def test_toss_disclosures_are_scoped_to_the_toss_policy(self):
         for variant, locale, path, source, parser, markdown in self.policies():
             with self.subTest(path=path):
-                self.assertEqual(bool(re.search(r"^### 3. (?:토스|Toss|トス)", markdown, re.M)), bool(variant))
-                self.assertEqual("SDK" in source, bool(variant))
-                self.assertEqual("SDK" in markdown, bool(variant))
-                if variant:
+                self.assertEqual(bool(re.search(r"^### 3. (?:토스|Toss|トス)", markdown, re.M)), variant == "toss/")
+                self.assertEqual("Google Mobile Ads SDK" in source, variant == "aos/")
+                self.assertEqual("Google Mobile Ads SDK" in markdown, variant == "aos/")
+                if variant == "toss/":
                     for value in ("Toss", "Apps-in-Toss") if locale == "en" else ("Apps-in-Toss",) if locale == "ja" else ("토스 앱인토스",):
                         self.assertIn(value, source)
                         self.assertIn(value, markdown)

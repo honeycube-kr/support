@@ -17,7 +17,7 @@ PLAY_URL = (
 )
 WEB_PLAY_URL = "https://bricksquare.honeycube.net/"
 YOUTUBE_URL = "https://youtu.be/6POI0gqNSKI"
-PRIVACY_URL = "/bricksquare/privacy_policy_en.html"
+PRIVACY_URL = "/bricksquare/web/privacy_policy_en.html"
 CANONICAL_ORIGIN = "https://www.honeycube.net"
 CANONICAL_URLS = {
     "/": f"{CANONICAL_ORIGIN}/",
@@ -32,8 +32,9 @@ CANONICAL_URLS = {
     ),
 }
 for locale in ("en", "ko", "ja"):
-    path = f"/bricksquare/toss/privacy_policy_{locale}.html"
-    CANONICAL_URLS[path] = f"{CANONICAL_ORIGIN}{path}"
+    for variant in ("web", "aos", "toss"):
+        path = f"/bricksquare/{variant}/privacy_policy_{locale}.html"
+        CANONICAL_URLS[path] = f"{CANONICAL_ORIGIN}{path}"
 
 
 class LandingParser(HTMLParser):
