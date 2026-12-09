@@ -1,6 +1,13 @@
 # Android App Privacy Policy
 
-Effective date: December 9, 2026
+**First effective date**　April 7, 2026
+
+**Revision effective date**　December 9, 2026
+
+**Summary of changes**
+
+- **Article 2**　Game usage data now includes block placements, board states and scores for each turn.
+- **Article 5**　We explain that we send turn records to Supabase with an installation ID used for gameplay analysis to evaluate game balance and investigate errors.
 
 This policy applies to the Brick Square Android app distributed on Google Play.
 
@@ -82,6 +89,8 @@ The App processes personal information in the following ways.
 
 The App asks for consent to process personal information on first launch. Before consent, the App does not transmit data to external analytics or operations services.
 
+If you decline consent to this data processing, access to the app is restricted and the app may close.
+
 ## Article 4. Processing and Retention Period
 
 The Operator retains and uses personal information only as necessary to fulfill the collection purposes.
@@ -108,6 +117,8 @@ The app sends detailed records to Supabase with a randomly generated installatio
 
 ### 3. Google AdMob
 
+After you consent to the app’s data processing, the app checks your Google ad consent status. It displays a consent form when required and requests ads only when permitted.
+
 To serve interstitial and rewarded ads, the app sends the advertising data listed in Article 2 to Google over an encrypted connection. Google uses it to select and display ads, measure impressions, clicks and views, analyze performance and detect invalid traffic and ad fraud.
 
 Google may process advertising data abroad. Retention periods depend on the type of data and its purpose.
@@ -128,15 +139,7 @@ When overseas transfer occurs, the Operator will provide required notices and sa
 
 ## Article 7. Consent and Service Use
 
-The App asks for notice and consent related to personal information processing on first launch.
-
-1. External analytics and operations processing starts only after the user consents.
-2. If the user does not consent, use of the App is restricted, and the App may currently close after consent is rejected.
-3. Local settings related to consent status may be stored on the user's device.
-
-After you consent to the app’s data processing, the app checks your Google ad consent status. It displays a consent form when required and requests ads only when permitted.
-
-After updating, users who accepted the previous Android policy are asked to accept the revised policy. The app starts recording and sending turn details only after this consent.
+We collect and send turn-by-turn play records only after you agree to the revised policy.
 
 ## Article 8. Destruction Procedures and Methods
 
