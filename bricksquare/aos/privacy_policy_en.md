@@ -47,6 +47,8 @@ The App may process the following information.
 - Progress information for specific modes such as Daily Puzzle
 - Event information generated while using the game, including settings screen, achievements screen, block collection, and tip displays
 
+When detailed recording is enabled, the app records block selection, rotation and placement, cells placed or cleared, the board and score for each turn, item effects, and when play is saved, resumed or ended. We use these records to balance the game and reproduce errors.
+
 ### 4. Error and Diagnostic Information
 
 - Error type
@@ -102,6 +104,8 @@ The Operator uses the following external services to operate the App smoothly.
 - Purpose: uploading game analytics sessions and events, processing operational data, reproducing errors reported to customer support and improving gameplay quality
 - Processed items: identifiers, session metadata, game progress statistics, checkpoints, event information
 
+The app sends detailed records to Supabase with a randomly generated installation ID for gameplay analysis, visit and play IDs, event sequence numbers and times, and an Android platform label. The installation ID is separate from the advertising ID and is stored as a hash on the server. The device queues up to 256 pending records and removes them from the queue on acknowledgement. Records aged seven days or more are excluded from transmission and deleted at the next cleanup.
+
 ### 3. Google AdMob
 
 To serve interstitial and rewarded ads, the app sends the advertising data listed in Article 2 to Google over an encrypted connection. Google uses it to select and display ads, measure impressions, clicks and views, analyze performance and detect invalid traffic and ad fraud.
@@ -131,6 +135,8 @@ The App asks for notice and consent related to personal information processing o
 3. Local settings related to consent status may be stored on the user's device.
 
 After you consent to the app’s data processing, the app checks your Google ad consent status. It displays a consent form when required and requests ads only when permitted.
+
+After updating, users who accepted the previous Android policy are asked to accept the revised policy. The app starts recording and sending turn details only after this consent.
 
 ## Article 8. Destruction Procedures and Methods
 
